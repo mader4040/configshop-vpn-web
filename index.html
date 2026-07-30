@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0D1117">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ConfigShop VPN</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">ConfigShop VPN</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" onclick="showSettings()">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Status Card -->
+            <div class="status-card" id="statusCard">
+                <div class="status-icon" id="statusIcon">
+                    <div class="pulse-ring"></div>
+                    <div class="status-circle">🔌</div>
+                </div>
+                <div class="status-text" id="statusText">قطع شده</div>
+                <div class="status-info" id="statusInfo">آماده اتصال</div>
+                <div class="speed-info" id="speedInfo">
+                    <span>ping: ---</span>
+                    <span>سرعت: ---</span>
+                </div>
+            </div>
+
+            <!-- Server Selection -->
+            <div class="selection-card" onclick="showServers()">
+                <div class="card-left">
+                    <span class="card-icon">🌐</span>
+                    <div class="card-info">
+                        <span class="card-label">سرور</span>
+                        <span class="card-value" id="serverName">انتخاب سرور</span>
+                    </div>
+                </div>
+                <span class="card-arrow">◀</span>
+            </div>
+
+            <!-- Protocol Selection -->
+            <div class="selection-card" onclick="showProtocols()">
+                <div class="card-left">
+                    <span class="card-icon">🔐</span>
+                    <div class="card-info">
+                        <span class="card-label">پروتکل</span>
+                        <span class="card-value" id="protocolName">V2Ray VMess</span>
+                    </div>
+                </div>
+                <span class="card-arrow">◀</span>
+            </div>
+
+            <!-- Connect Button -->
+            <button class="connect-btn" id="connectBtn" onclick="toggleConnect()">
+                <span class="btn-text">اتصال</span>
+                <span class="btn-icon">⚡</span>
+            </button>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showTab('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">خانه</span>
+            </button>
+            <button class="nav-item" onclick="showTab('servers')">
+                <span class="nav-icon">🌐</span>
+                <span class="nav-label">سرورها</span>
+            </button>
+            <button class="nav-item" onclick="showTab('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">تنظیمات</span>
+            </button>
+        </nav>
+
+        <!-- Server Modal -->
+        <div class="modal" id="serverModal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal('serverModal')">✕</button>
+                <h3>انتخاب سرور</h3>
+            </div>
+            <div class="modal-content">
+                <div class="server-list" id="serverList">
+                    <!-- Servers will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Protocol Modal -->
+        <div class="modal" id="protocolModal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal('protocolModal')">✕</button>
+                <h3>انتخاب پروتکل</h3>
+            </div>
+            <div class="modal-content">
+                <div class="protocol-list">
+                    <div class="protocol-item" onclick="selectProtocol('vmess')">
+                        <span class="protocol-icon">🔴</span>
+                        <div class="protocol-info">
+                            <span class="protocol-name">V2Ray VMess</span>
+                            <span class="protocol-desc">امن و سریع</span>
+                        </div>
+                        <span class="protocol-check" id="vmess-check">✓</span>
+                    </div>
+                    <div class="protocol-item" onclick="selectProtocol('vless')">
+                        <span class="protocol-icon">🔴</span>
+                        <div class="protocol-info">
+                            <span class="protocol-name">V2Ray VLESS</span>
+                            <span class="protocol-desc">سبک و سریع</span>
+                        </div>
+                        <span class="protocol-check" id="vless-check"></span>
+                    </div>
+                    <div class="protocol-item" onclick="selectProtocol('wireguard')">
+                        <span class="protocol-icon">🟢</span>
+                        <div class="protocol-info">
+                            <span class="protocol-name">WireGuard</span>
+                            <span class="protocol-desc">ساده و امن</span>
+                        </div>
+                        <span class="protocol-check" id="wireguard-check"></span>
+                    </div>
+                    <div class="protocol-item" onclick="selectProtocol('openvpn')">
+                        <span class="protocol-icon">🔵</span>
+                        <div class="protocol-info">
+                            <span class="protocol-name">OpenVPN</span>
+                            <span class="protocol-desc">پایدار و قابل اعتماد</span>
+                        </div>
+                        <span class="protocol-check" id="openvpn-check"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="configs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
